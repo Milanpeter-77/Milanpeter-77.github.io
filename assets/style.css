@@ -224,12 +224,19 @@ body::after {
 :root[data-theme="dark"] body::after { background-image: url("sheet-dark.svg"); }
 
 /* App icons: Light and Dark versions, shown with the page's appearance. */
+/* The shadow's room: Safari can clip a drop-shadow to the element's box until it repaints
+   (seen as a gray square behind the icon on load), so the box reaches past the shadow,
+   and the negative margin keeps the layout as if it were the icon's size. */
 .app-icon {
   --icon: 72px;
+  --shadow-room: calc(var(--icon) / 3);
+  box-sizing: content-box;
   display: block;
   flex: none;
   width: var(--icon);
   height: var(--icon);
+  padding: var(--shadow-room);
+  margin: calc(-1 * var(--shadow-room));
   filter: drop-shadow(0 calc(var(--icon) / 12) calc(var(--icon) / 8) rgba(0, 0, 0, 0.28));
 }
 .app-icon img { width: 100%; height: 100%; }
@@ -699,7 +706,7 @@ dialog.detail::backdrop {
 }
 .shots.phone { grid-auto-columns: min(46%, 200px); }
 .shot { margin: 0; scroll-snap-align: start; }
-.shot img { width: 100%; border-radius: 14px; }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
 .shot .frame {
   aspect-ratio: 16 / 10;
   display: grid;
