@@ -5,7 +5,8 @@
       which still looks right. This only adds the bent edges.
    2. Light / dark appearance switch.
    3. Depth: titles and glass drift slightly slower than the paper.
-   4. Title block that follows the scroll.
+   4. Title block that follows the scroll, and the color of the
+      paper past the page's top or bottom edge.
    ========================================================== */
 
 (function () {
@@ -157,17 +158,23 @@
   applyChoice(currentChoice(), false);
 
   // ---------- 3. Depth: titles and glass drift a little slower than the paper ----------
+  // Measured from the middle of each element's section, not of the element itself:
+  // a section's cards then move as one piece, and its title can't slide into them.
+  // (Measured per element, two elements one under the other always moved towards
+  // each other.) Off on one-column screens, where everything is stacked.
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var oneColumn = window.matchMedia("(max-width: 760px)");
   var DEPTHS = [
     // [selector, depth]  — 0 = moves with the page; 0.1 = 10% slower
-    [".hero > .eyebrow", 0.14],
-    [".hero > h1", 0.12],
-    [".hero > .lede", 0.09],
+    [".hero > .eyebrow", 0.10],
+    [".hero > h1", 0.09],
+    [".hero > .lede", 0.08],
     [".hero > .spec", 0.07],
     ["section > .eyebrow, section > h1, section > h2, section > .lede, section > p.muted, section > .updated", 0.08],
-    [".app-card, .panel", 0.04]
+    [".app-card:not(.draft), .drafts, .panel", 0.04]
   ];
+  var MAX_SHIFT = 60;
   var layers = [];
 
   if (!reduceMotion) {
@@ -175,17 +182,19 @@
       document.querySelectorAll(pair[0]).forEach(function (el) {
         if (el.hasAttribute("data-depth")) return; // first match wins
         el.setAttribute("data-depth", pair[1]);
-        layers.push({ el: el, depth: pair[1], top: 0, height: 0, shift: 0 });
+        layers.push({ el: el, depth: pair[1], group: el.closest("section") || el.parentElement, mid: 0 });
       });
     });
   }
 
+  function drifting() { return layers.length > 0 && !oneColumn.matches; }
+
   function measure() {
+    // Sections are never moved themselves, so their boxes are the layout as designed.
     var y = window.scrollY;
     layers.forEach(function (l) {
-      var r = l.el.getBoundingClientRect();
-      l.top = r.top + y - l.shift; // position without our own shift
-      l.height = r.height;
+      var r = l.group.getBoundingClientRect();
+      l.mid = r.top + y + r.height / 2;
     });
   }
 
@@ -193,14 +202,18 @@
     var y = window.scrollY;
     var mid = window.innerHeight / 2;
     layers.forEach(function (l) {
-      // 0 when the element is in the middle of the screen, so the layout
-      // there is exactly as designed; it lags a little above and below.
-      var center = l.top + l.height / 2 - y;
-      var shift = (mid - center) * l.depth;
-      shift = Math.max(-90, Math.min(90, shift));
-      l.shift = shift;
+      // 0 when the section is in the middle of the screen; it lags a little above and below.
+      var shift = (mid - (l.mid - y)) * l.depth;
+      shift = Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, shift));
       l.el.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)";
     });
+  }
+
+  function stopDrift() {
+    layers.forEach(function (l) { l.el.style.transform = ""; });
+  }
+  if (oneColumn.addEventListener) {
+    oneColumn.addEventListener("change", function () { if (!drifting()) stopDrift(); remeasure(); });
   }
 
   // ---------- 4. Title block ----------
@@ -214,16 +227,13 @@
 
   function pad(n, len) { n = String(n); while (n.length < len) n = "0" + n; return n; }
 
-  // The paper under the page (see style.css): its lines follow the page's,
-  // also while bouncing past the top or bottom, where Safari reports a
-  // scroll position below 0 or past the end.
-  var under = document.querySelector(".paper-under");
-  var MAJOR = 120;
-
   function onScroll() {
     var y = window.scrollY;
-    if (under) under.style.setProperty("--sy", (((y % MAJOR) + MAJOR) % MAJOR).toFixed(1) + "px");
-    if (layers.length) drift();
+    var docHeight = document.documentElement.scrollHeight;
+    // The paper past the page's edges (see html in style.css) takes the color of the
+    // edge that's nearer: the top's glow, or the bottom's darker edge.
+    root.classList.toggle("paper-end", y + window.innerHeight / 2 > docHeight / 2);
+    if (drifting()) drift();
     if (yReadout) yReadout.textContent = pad(Math.round(y), 5);
 
     if (!sections.length) return;
@@ -233,7 +243,7 @@
       if (s.getBoundingClientRect().top <= line) current = s;
     });
     // At the very bottom, the last sheet wins.
-    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) current = sections[total - 1];
+    if (window.innerHeight + y >= docHeight - 4) current = sections[total - 1];
 
     var i = sections.indexOf(current) + 1;
     if (sheetName) sheetName.textContent = current.getAttribute("data-sheet");
@@ -251,7 +261,7 @@
     }
   }, { passive: true });
 
-  function remeasure() { measure(); onScroll(); }
+  function remeasure() { if (drifting()) measure(); onScroll(); }
   window.addEventListener("resize", remeasure);
   window.addEventListener("load", remeasure);       // after images and fonts
   if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.body);

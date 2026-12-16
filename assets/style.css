@@ -120,17 +120,41 @@
 * { box-sizing: border-box; }
 
 /* The paper, in three layers, back to front:
-   1. .paper-under: fixed, larger than the screen. Hidden behind the page,
-      it shows only when you scroll past the top or bottom (the bounce),
-      so the grid never ends in a plain color. site.js keeps its lines in
-      step with the page's.
-   2. body::before: the grid on the page itself, so it scrolls behind the fixed glass.
-   3. body::after: the technical drawings.
-   html keeps the plain paper color, for browsers that paint only a color there. */
+   1. html: the paper past the page's edges. Where Safari paints outside the page
+      (under the iPhone's status bar, the Mac's bounce at the top and bottom), it
+      paints the root element's background, so html carries the same grid, in step
+      with the page's, over the color of the page's edge: the top's glow, or, in the
+      lower half of the page (html.paper-end, set by site.js), the bottom's darker edge.
+      Under the iPhone's toolbar at the very end of the page, Safari paints only
+      html's color, never an image: there the paper continues without lines.
+      (A fixed layer can't help: Safari clips it to the page.)
+   2. body::before: the paper on the page itself (grid and glow), so it scrolls behind the fixed glass.
+   3. body::after: the technical drawings. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
-  background-color: var(--paper);
+  /* The top edge of body::before's glow, left to right (see its radial gradient) */
+  --edge-mid: var(--paper-glow);
+  --edge-side: color-mix(in srgb, var(--paper-glow) 24%, var(--paper));
+  background-color: var(--edge-side);
+  background-image:
+    linear-gradient(var(--line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-major) 1px, transparent 1px),
+    linear-gradient(var(--line-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--edge-side), var(--edge-mid) 50%, var(--edge-side));
+  background-size:
+    var(--major) var(--major),
+    var(--major) var(--major),
+    var(--minor) var(--minor),
+    var(--minor) var(--minor),
+    100% 100%;
+  background-position: center -1px, calc(50% - 1px) 0, center -1px, calc(50% - 1px) 0, 0 0;
+  background-repeat: repeat;
+}
+html.paper-end {
+  --edge-mid: var(--paper-edge);
+  --edge-side: var(--paper-edge);
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -146,8 +170,12 @@ body {
   overflow-x: hidden;
 }
 
-.paper-under,
 body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background-color: var(--paper);
   background-size:
     var(--major) var(--major),
@@ -156,48 +184,7 @@ body::before {
     var(--minor) var(--minor),
     100% 100%;
   background-repeat: repeat, repeat, repeat, repeat, no-repeat;
-  pointer-events: none;
   transition: background-color .4s;
-}
-
-.paper-under {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: -50vh;
-  height: 200vh;   /* the screen, and half a screen above and below */
-  z-index: -3;
-  background-image:
-    linear-gradient(var(--line-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-major) 1px, transparent 1px),
-    linear-gradient(var(--line-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-minor) 1px, transparent 1px),
-    /* the glow at the top of the page, the darker edge at the bottom */
-    radial-gradient(ellipse 120% 30% at 50% 25%, var(--paper-glow) 0%, var(--paper) 55%, transparent 100%),
-    linear-gradient(var(--paper) 50%, var(--paper-edge) 75%);
-  background-size:
-    var(--major) var(--major),
-    var(--major) var(--major),
-    var(--minor) var(--minor),
-    var(--minor) var(--minor),
-    100% 100%,
-    100% 100%;
-  background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat;
-  /* --sy: how far the page is scrolled, modulo one major square (set by site.js) */
-  background-position:
-    center calc(50vh - 1px - var(--sy, 0px)),
-    calc(50% - 1px) 0,
-    center calc(50vh - 1px - var(--sy, 0px)),
-    calc(50% - 1px) 0,
-    0 0,
-    0 0;
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   background-image:
     linear-gradient(var(--line-major) 1px, transparent 1px),
     linear-gradient(90deg, var(--line-major) 1px, transparent 1px),
@@ -437,8 +424,18 @@ main {
 
 section { padding: 80px 0; }
 
-/* Elements that drift with the scroll (see site.js) */
-[data-depth] { will-change: transform; }
+/* Phones: less air around the sections, and the first title closer to the header. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 76px; }
+  main { padding: 104px 0 24px; }
+  section { padding: 44px 0; }
+  .hero { padding-top: 8px; }
+}
+
+/* Elements that drift with the scroll (see site.js; not on one-column screens) */
+@media (min-width: 761px) {
+  [data-depth] { will-change: transform; }
+}
 
 .eyebrow {
   font-family: var(--mono);
@@ -509,8 +506,9 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 }
 @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
 
-.app-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; min-height: 290px; }
+.app-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; min-height: 290px; container-type: inline-size; }
 .app-card > * { position: relative; z-index: 2; }
+@media (max-width: 760px) { .app-card { padding: 22px; min-height: 0; } }
 .app-card header { display: flex; align-items: center; gap: 16px; }
 
 /* A card with details opens its panel when clicked. */
@@ -555,6 +553,15 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 .app-card footer a { color: var(--ink-soft); text-underline-offset: 3px; }
 .app-card footer a:hover { color: var(--ink); }
 
+/* A narrow card (phones, iPad in portrait): the status and Details share the first
+   row, the links go on the second, instead of Details wrapping onto a row of its own. */
+@container (max-width: 420px) {
+  .app-card footer { row-gap: 6px; }
+  .app-card footer .status { order: -3; }
+  .app-card footer .more { order: -2; }
+  .app-card footer::before { content: ""; order: -1; flex-basis: 100%; height: 0; }
+}
+
 .status {
   display: inline-flex;
   align-items: center;
@@ -571,6 +578,9 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .status.building::before { background: #4fb3f0; }
 .status.beta::before { background: #34c759; }
+/* A section still to be written: drawn like the sheets still in drafting. */
+.status.draft { border-style: dashed; border-color: var(--draft-line); color: var(--ink-faint); }
+.status.draft::before { background: var(--draft-line); }
 
 /* An empty "sheet" for the apps that are still being drawn. */
 .app-card.draft {
@@ -590,6 +600,18 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 .app-card.draft .cross::before,
 .app-card.draft .cross::after { content: ""; position: absolute; inset: 50% 10px auto; height: 1px; background: var(--draft-line); }
 .app-card.draft .cross::after { transform: rotate(90deg); }
+.draft-label span + span::before { content: " · "; }
+
+/* The sheets still in drafting share one cell: stacked next to an app's card,
+   side by side under it on phones. */
+.drafts { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.drafts .app-card.draft { min-height: 0; }
+@media (max-width: 760px) {
+  .drafts { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .drafts .app-card.draft { min-height: 150px; padding: 18px; gap: 14px; }
+  .draft-label span { display: block; }
+  .draft-label span + span::before { content: none; }
+}
 
 /* ---------- Panels (about, contact, legal text) ---------- */
 
@@ -624,7 +646,8 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 /* Long reading text: frostier glass so the drawings don't fight the words. */
 .doc .panel, #about .panel, #contact .panel { --glass-blur: 14px; background-color: var(--reading-tint); }
 
-.app-heading { display: flex; align-items: center; gap: 14px; }
+.app-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.app-heading .status { margin-left: auto; }
 
 /* ---------- Detail panel (an app's card, opened) ---------- */
 

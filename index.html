@@ -4,16 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Milan Peter — Apps for iPhone and Mac</title>
-  <meta name="description" content="Milan Peter is an indie developer from Hungary, living in the Netherlands, designing and building apps for iPhone and Mac.">
+  <meta name="description" content="Milan Peter is an indie developer from Hungary, living in the Netherlands, building apps for iPhone, iPad and Mac that feel like part of the system.">
   <meta name="theme-color" content="#eef4fb">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var c="auto";try{c=localStorage.getItem("theme")||"auto"}catch(e){}var r=document.documentElement;r.setAttribute("data-choice",c);if(c==="light"||c==="dark")r.setAttribute("data-theme",c);})();</script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-  <!-- The paper past the page's edges, seen when you scroll a little too far -->
-  <div class="paper-under" aria-hidden="true"></div>
 
   <!-- Fixed glass: navigation -->
   <nav class="nav glass" aria-label="Main">
@@ -49,10 +46,10 @@
     <section id="cover" class="hero" data-sheet="Cover">
       <p class="eyebrow">Indie developer · iOS &amp; macOS</p>
       <h1>Apps I imagined,<br>built for <span class="mark">iPhone</span> and <span class="mark">Mac</span>.</h1>
-      <p class="lede">I'm Milan, a creative thinker from Hungary, living in the Netherlands. I design and build apps the way I imagine them — first because I need them, and then I share them, because they might be useful to you too.</p>
+      <p class="lede">I'm Milan, a creator/developer from Hungary, living in the Netherlands. I would like to keep third-party apps to a minimum, but even Apple's ecosystem has room to grow. So I build the apps I'm missing — for my own everyday use, and for the fun of it — and make them feel like part of the system, so using one never feels like using a third-party app.</p>
       <div class="spec">
         <a class="button glass" href="#apps"><span>See the apps</span></a>
-        <span class="chip glass"><span class="dot"></span><span>2 apps on the drawing board</span></span>
+        <span class="chip glass"><span class="dot"></span><span>2 more apps on the drawing board</span></span>
       </div>
     </section>
 
@@ -108,14 +105,37 @@
           </footer>
         </article>
 
-        <div class="app-card draft" aria-label="A future app">
-          <div class="cross"></div>
-          <div>Sheet 03 · in drafting</div>
-        </div>
+        <article class="app-card glass" id="frames" data-detail="detail-frames">
+          <header>
+            <span class="app-icon"><img class="light" src="assets/icons/frames-light.png" alt="Frames app icon" width="72" height="72"><img class="dark" src="assets/icons/frames-dark.png" alt="Frames app icon" width="72" height="72"></span>
+            <div>
+              <h3>Frames</h3>
+              <div class="platform">iPadOS · macOS · iOS</div>
+            </div>
+          </header>
+          <p>Turn the photos in your Photos library into a beautiful slideshow: choose a style, choose the photos, press Play. No video editor, and it feels like it came with Photos.</p>
+          <ul>
+            <li>Ready-made styles, playing with your own photos</li>
+            <li>Simple first, every setting when you want it</li>
+            <li>Your photos stay in Photos, never copied</li>
+          </ul>
+          <footer>
+            <span class="status building">In development</span>
+            <a href="support.html#frames">Support</a>
+            <a href="privacy.html#frames">Privacy</a>
+            <button class="more" type="button" data-open="detail-frames">Details<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </footer>
+        </article>
 
-        <div class="app-card draft" aria-label="A future app">
-          <div class="cross"></div>
-          <div>Sheet 04 · in drafting</div>
+        <div class="drafts">
+          <div class="app-card draft" aria-label="A future app">
+            <div class="cross"></div>
+            <div class="draft-label"><span>Sheet 04</span><span>in drafting</span></div>
+          </div>
+          <div class="app-card draft" aria-label="A future app">
+            <div class="cross"></div>
+            <div class="draft-label"><span>Sheet 05</span><span>in drafting</span></div>
+          </div>
         </div>
 
       </div>
@@ -127,10 +147,11 @@
       <div class="two-col">
         <div class="panel glass">
           <h2>About</h2>
-          <p class="muted">Hi, I'm Milan Peter. I'm from Hungary, and I live in the Netherlands.</p>
-          <p class="muted">I'm a creative thinker at heart. I love designing things and watching an idea in my head turn into something real. Apps are where I get to live that out: I build each one the way I imagine it, down to the small details.</p>
-          <p class="muted">Most of them start with a need of my own. There's something I want to do on my Mac or my iPhone, so I look for an app, try a few, and none is quite right — not good enough for my standards. So I decided: if I need it, I build it.</p>
-          <p class="muted">And if it's useful to me, it might be useful to you too. So I don't keep my apps to myself — I share them. I design, build and support every one, so if something doesn't work the way you expect, you'll be talking to the person who made it.</p>
+          <p class="muted">Hi, I'm Milan Peter. I'm from Hungary, and I live in the Netherlands. I'm a creative thinker at heart: I love designing things and watching an idea in my head turn into something real.</p>
+          <p class="muted">I like my iPhone and Mac the way Apple made them, with as few third-party apps as possible. But even the best system can't do everything: here and there, something is missing, or could go a little further.</p>
+          <p class="muted">That's where my apps come from. Each one fills a gap I ran into myself: a translate button that's always there in Safari, the widgets Apple's own apps are missing, slideshows of my photos with more style. I use them every day, and I build them for the fun of it, down to the small details.</p>
+          <p class="muted">My aim is that they never feel like third-party apps. They follow Apple's design, build on what the system already does and keep your data private, so they feel like they came with your device.</p>
+          <p class="muted">And if they're useful to me, they might be useful to you too. I design, build and support every one, so if something doesn't work the way you expect, you'll be talking to the person who made it.</p>
         </div>
         <div class="panel glass">
           <ul class="facts">
@@ -138,7 +159,7 @@
             <li><span class="k">Role</span><span class="v">Indie · design &amp; code</span></li>
             <li><span class="k">From</span><span class="v">Hungary</span></li>
             <li><span class="k">Based in</span><span class="v">The Netherlands</span></li>
-            <li><span class="k">Platforms</span><span class="v">iOS · macOS</span></li>
+            <li><span class="k">Platforms</span><span class="v">iOS · iPadOS · macOS</span></li>
             <li><span class="k">Built with</span><span class="v">Swift · SwiftUI</span></li>
             <li><span class="k">Tracking</span><span class="v">None</span></li>
             <li><span class="k">Ads</span><span class="v">None</span></li>
@@ -251,6 +272,54 @@
         <a class="button glass" href="support.html#widgetsplus"><span>Support</span></a>
         <a class="button glass" href="privacy.html#widgetsplus"><span>Privacy</span></a>
         <a class="button glass" href="mailto:milan.peter.dev@icloud.com?subject=Widgets%2B"><span>Ideas for a widget? Write to me</span></a>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="detail glass" id="detail-frames" aria-labelledby="detail-frames-title">
+    <form method="dialog" class="detail-close-form"><button class="detail-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+    <div class="detail-scroll">
+      <header class="detail-head">
+        <span class="app-icon" style="--icon:96px"><img class="light" src="assets/icons/frames-light.png" alt="" width="96" height="96"><img class="dark" src="assets/icons/frames-dark.png" alt="" width="96" height="96"></span>
+        <div>
+          <p class="eyebrow">Detail · iPadOS · macOS · iOS</p>
+          <h2 id="detail-frames-title">Frames</h2>
+          <p class="tagline">Slideshows of your photos, as if Photos made them.</p>
+          <span class="status building">In development</span>
+        </div>
+      </header>
+
+      <div class="shots" aria-label="Screenshots, still to come">
+        <figure class="shot"><div class="frame"><span>Screenshot · soon</span></div><figcaption>On the Mac</figcaption></figure>
+        <figure class="shot"><div class="frame"><span>Screenshot · soon</span></div><figcaption>On the iPad</figcaption></figure>
+      </div>
+
+      <p class="detail-lede">Frames turns the photos in your Photos library into a beautiful slideshow. Choose a style, choose the photos, and press Play. It doesn't edit your pictures: it shows them.</p>
+
+      <div class="features">
+        <div><h3>Start from a style</h3><p>No empty canvas. The first thing you see is a gallery of styles, such as Classic, Mosaic, Grid and Drift, already playing with your own photos.</p></div>
+        <div><h3>Simple first, deep when you want it</h3><p>Every style looks good as it is. Pace, transitions, layout, spacing and background are there when you want them, and out of the way when you don't.</p></div>
+        <div><h3>Feels like Photos</h3><p>Your albums and favorites, in a window that looks and works like Apple's own apps. Native on the iPad, the Mac and the iPhone.</p></div>
+        <div><h3>Your photos stay where they are</h3><p>Frames reads your Photos library and never copies, moves or changes a photo. A saved slideshow only remembers which photos it shows.</p></div>
+        <div><h3>Save and export</h3><p>Save a slideshow to play it again whenever you like. Exporting it as a video is being built now.</p></div>
+        <div><h3>Private, and fairly priced</h3><p>Everything happens on your device: no account, no server. Free to download, with Frames Pro as a one-time purchase, never a subscription.</p></div>
+      </div>
+
+      <div class="detail-note">
+        <h3>Why I'm building it</h3>
+        <p>I have a lot of photos, and I love showing them as a slideshow on the iPad or the Mac. The slideshow in Photos has only a few styles and settings, and the other apps I tried never felt like they belonged on my devices. Frames should feel like it was always part of Photos: native, simple and beautiful.</p>
+      </div>
+
+      <ul class="facts">
+        <li><span class="k">Requires</span><span class="v">iPadOS, macOS or iOS 26 or later</span></li>
+        <li><span class="k">Status</span><span class="v">In development · not available yet</span></li>
+        <li><span class="k">Your photos</span><span class="v">Read on your device, never uploaded</span></li>
+      </ul>
+
+      <footer class="detail-links">
+        <a class="button glass" href="support.html#frames"><span>Support</span></a>
+        <a class="button glass" href="privacy.html#frames"><span>Privacy</span></a>
+        <a class="button glass" href="mailto:milan.peter.dev@icloud.com?subject=Frames"><span>Ideas for a style? Write to me</span></a>
       </footer>
     </div>
   </dialog>
