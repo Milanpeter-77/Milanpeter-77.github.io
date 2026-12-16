@@ -298,6 +298,21 @@
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
 
+  // ---------- 6. Beta expiry: a countdown to the date in data-expires ----------
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
+  document.querySelectorAll("[data-expires]").forEach(function (el) {
+    var p = el.getAttribute("data-expires").split("-").map(Number);
+    var now = new Date();
+    // Whole calendar days, counted on the reader's own date
+    var days = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    var on = p[2] + " " + MONTHS[p[1] - 1] + " " + p[0];
+    if (days > 1) el.textContent = "The current beta build expires in " + days + " days, on " + on + ".";
+    else if (days === 1) el.textContent = "The current beta build expires tomorrow, " + on + ".";
+    else if (days === 0) el.textContent = "The current beta build expires today.";
+    else el.textContent = "The beta build expired on " + on + ". A new one is on its way.";
+  });
+
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
