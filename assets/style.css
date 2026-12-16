@@ -570,6 +570,7 @@ h3 { font-size: 22px; line-height: 1.2; font-weight: 650; }
 }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .status.building::before { background: #4fb3f0; }
+.status.beta::before { background: #34c759; }
 
 /* An empty "sheet" for the apps that are still being drawn. */
 .app-card.draft {
@@ -705,6 +706,8 @@ dialog.detail::backdrop {
   scrollbar-width: thin;
 }
 .shots.phone { grid-auto-columns: min(46%, 200px); }
+.shots.single { grid-auto-columns: 100%; overflow: visible; }
+.shots.single .shot img { aspect-ratio: auto; }
 .shot { margin: 0; scroll-snap-align: start; }
 .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
 .shot .frame {
